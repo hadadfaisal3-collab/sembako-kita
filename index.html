@@ -125,11 +125,13 @@
 
     function formatRupiah(angka) { return "Rp" + angka.toLocaleString("id-ID"); }
 
-    function renderKatalog() {
+        function renderKatalog() {
       const container = document.getElementById("catalog");
       container.innerHTML = daftarProduk.map(p => `
         <div class="product-card" onclick="bukaModal(${p.id})">
-          <img src="${p.gambar}" alt="${p.nama}" onerror="this.src='https://placehold.co{encodeURIComponent(p.nama)}'">
+          <div style="width:100%; height:130px; background:linear-gradient(135deg,#fef3c7,#fde68a); display:flex; align-items:center; justify-content:center; padding:12px; text-align:center;">
+            <span style="font-size:15px; font-weight:800; color:#92400e; line-height:1.3;">${p.nama}</span>
+          </div>
           <div class="card-body">
             <div>
               <div class="product-title">${p.nama}</div>
