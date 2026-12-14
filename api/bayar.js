@@ -34,7 +34,7 @@ export default async function handler(req, res) {
       expiryPeriod: 60
     };
 
-    const urlDuitku = 'https://' + 'https://duitku.com';
+    cconst urlDuitku = 'https://duitku.com';
 
     const response = await fetch(urlDuitku, {
       method: 'POST',
