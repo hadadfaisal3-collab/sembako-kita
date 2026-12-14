@@ -1,4 +1,4 @@
-import crypto from 'crypto';
+const crypto = require('crypto');
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -21,6 +21,8 @@ export default async function handler(req, res) {
       .update(merchantCode + timestamp + apiKey)
       .digest('hex');
 
+    const webDomain = ['https://', 'sembako-kita-two', '.vercel.app'].join('');
+
     const payload = {
       paymentAmount: parseInt(amount),
       merchantOrderId: orderId,
@@ -29,14 +31,14 @@ export default async function handler(req, res) {
       phoneNumber: phoneNumber || '081234567890',
       customerVaName: customerName || 'Pelanggan Sembako Kita',
       itemDetails: items,
-      callbackUrl: 'https://vercel.app',
-      returnUrl: 'https://vercel.app',
+      callbackUrl: webDomain,
+      returnUrl: webDomain,
       expiryPeriod: 60
     };
 
-    cconst urlDuitku = 'https://duitku.com';
+    const apiEndpoint = ['https://', 'https://duitku.com', '/api/merchant/createInvoice'].join('');
 
-    const response = await fetch(urlDuitku, {
+    const response = await fetch(apiEndpoint, {
       method: 'POST',
       headers: {
         'Accept': 'application/json',
