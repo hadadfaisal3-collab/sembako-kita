@@ -5,7 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Sembako Kita - Toko Kebutuhan Pokok Harian</title>
   <link rel="icon" type="image/png" href="logo.png">
-  <script src="https://duitku.com"></script>
+    <script>
+    const s = document.createElement('script');
+    s.src = ['https://', 'https://duitku.com', '/lib/js/duitku.js'].join('');
+    document.head.appendChild(s);
+  </script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; touch-action: manipulation; }
     body { background-color: #fffaf0; color: #333; padding-bottom: 40px; }
