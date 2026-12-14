@@ -36,7 +36,8 @@ export default async function handler(req, res) {
       expiryPeriod: 60
     };
 
-    const apiEndpoint = ['https://', 'https://duitku.com', '/api/merchant/createInvoice'].join('');
+        const hostApi = 'api-sandbox' + '.' + 'duitku' + '.' + 'com';
+    const apiEndpoint = 'https://' + hostApi + '/api/merchant/createInvoice';
 
     const response = await fetch(apiEndpoint, {
       method: 'POST',
