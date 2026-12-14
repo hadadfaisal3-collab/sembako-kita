@@ -7,331 +7,46 @@
   <link rel="icon" type="image/png" href="logo.png">
   <script src="https://duitku.com"></script>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      touch-action: manipulation;
-    }
-
-    body {
-      background-color: #fffaf0;
-      color: #333;
-      padding-bottom: 40px;
-    }
-
-    header {
-      background: linear-gradient(135deg, #d97706, #b45309);
-      color: white;
-      text-align: center;
-      padding: 28px 16px;
-      border-bottom-left-radius: 20px;
-      border-bottom-right-radius: 20px;
-      box-shadow: 0 4px 12px rgba(180, 83, 9, 0.2);
-    }
-
-    header img.logo {
-      width: 72px;
-      height: 72px;
-      object-fit: contain;
-      background: white;
-      border-radius: 50%;
-      padding: 6px;
-      margin-bottom: 10px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-    }
-
-    header h1 {
-      font-size: 24px;
-      margin-bottom: 6px;
-      letter-spacing: 0.5px;
-    }
-
-    header p {
-      font-size: 13px;
-      opacity: 0.95;
-      max-width: 500px;
-      margin: 0 auto;
-      line-height: 1.4;
-    }
-
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 16px;
-    }
-
-    h2.section-title {
-      font-size: 18px;
-      color: #92400e;
-      margin: 16px 0 12px;
-      border-left: 4px solid #d97706;
-      padding-left: 10px;
-    }
-
-    .catalog-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    @media (min-width: 640px) {
-      .catalog-grid {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 16px;
-      }
-    }
-
-    .product-card {
-      background: white;
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-      border: 1px solid #fde68a;
-      display: flex;
-      flex-direction: column;
-      cursor: pointer;
-      transition: transform 0.15s ease;
-    }
-
-    .product-card:active {
-      transform: scale(0.98);
-    }
-
-    .product-card img {
-      width: 100%;
-      height: 140px;
-      object-fit: cover;
-      background-color: #fef3c7;
-    }
-
-    .card-body {
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      flex-grow: 1;
-      justify-content: space-between;
-    }
-
-    .product-title {
-      font-size: 14px;
-      font-weight: 600;
-      color: #1f2937;
-      margin-bottom: 4px;
-      line-height: 1.3;
-    }
-
-    .product-price {
-      font-size: 15px;
-      font-weight: 700;
-      color: #d97706;
-      margin-bottom: 6px;
-    }
-
-    .product-desc {
-      font-size: 11px;
-      color: #6b7280;
-      margin-bottom: 10px;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .btn-pilih {
-      background-color: #fef3c7;
-      color: #b45309;
-      border: 1px solid #f59e0b;
-      padding: 7px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 600;
-      text-align: center;
-      width: 100%;
-    }
-
-    .checkout-box {
-      background: white;
-      border-radius: 14px;
-      padding: 18px;
-      margin-top: 24px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
-      border: 1px solid #fde68a;
-    }
-
-    .cart-list {
-      margin-bottom: 14px;
-      border-bottom: 1px dashed #fcd34d;
-      padding-bottom: 12px;
-    }
-
-    .cart-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-      padding: 6px 0;
-      border-bottom: 1px solid #f3f4f6;
-    }
-
-    .btn-hapus {
-      background: #fee2e2;
-      color: #dc2626;
-      border: none;
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-size: 11px;
-      margin-left: 8px;
-      cursor: pointer;
-    }
-
-    .total-row {
-      font-size: 16px;
-      font-weight: 700;
-      color: #92400e;
-      margin-bottom: 16px;
-      display: flex;
-      justify-content: space-between;
-    }
-
-    .form-group {
-      margin-bottom: 12px;
-    }
-
-    .form-group input, .form-group textarea {
-      width: 100%;
-      padding: 12px;
-      border: 1px solid #d1d5db;
-      border-radius: 10px;
-      font-size: 16px;
-      outline: none;
-    }
-
-    .form-group input:focus, .form-group textarea:focus {
-      border-color: #d97706;
-    }
-
-    .btn-checkout {
-      width: 100%;
-      background: linear-gradient(135deg, #d97706, #b45309);
-      color: white;
-      border: none;
-      padding: 14px;
-      border-radius: 12px;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 4px 10px rgba(217, 119, 6, 0.3);
-    }
-
-    .btn-checkout:disabled {
-      background: #9ca3af;
-      box-shadow: none;
-    }
-
-    .modal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.55);
-      z-index: 999;
-      align-items: flex-end;
-      justify-content: center;
-    }
-
-    @media (min-width: 640px) {
-      .modal-overlay {
-        align-items: center;
-      }
-    }
-
-    .modal-content {
-      background: white;
-      width: 100%;
-      max-width: 480px;
-      border-top-left-radius: 20px;
-      border-top-right-radius: 20px;
-      padding: 20px;
-      position: relative;
-      animation: slideUp 0.2s ease-out;
-    }
-
-    @media (min-width: 640px) {
-      .modal-content {
-        border-radius: 20px;
-      }
-    }
-
-    @keyframes slideUp {
-      from { transform: translateY(100%); }
-      to { transform: translateY(0); }
-    }
-
-    .close-modal {
-      position: absolute;
-      top: 14px;
-      right: 16px;
-      font-size: 24px;
-      color: #6b7280;
-      background: none;
-      border: none;
-      cursor: pointer;
-    }
-
-    .modal-header {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-
-    .modal-header img {
-      width: 76px;
-      height: 76px;
-      border-radius: 10px;
-      object-fit: cover;
-      background: #fef3c7;
-    }
-
-    .modal-select {
-      width: 100%;
-      padding: 11px;
-      border-radius: 10px;
-      border: 1px solid #d97706;
-      font-size: 16px;
-      margin: 10px 0 14px;
-      background: #fffbeb;
-      color: #92400e;
-      font-weight: 600;
-    }
-
-    .qty-control {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      margin-bottom: 14px;
-    }
-
-    .qty-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 8px;
-      border: 1px solid #d97706;
-      background: #fef3c7;
-      color: #b45309;
-      font-size: 20px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .qty-value {
-      font-size: 18px;
-      font-weight: 700;
-      min-width: 30px;
-      text-align: center;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; touch-action: manipulation; }
+    body { background-color: #fffaf0; color: #333; padding-bottom: 40px; }
+    header { background: linear-gradient(135deg, #d97706, #b45309); color: white; text-align: center; padding: 28px 16px; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; box-shadow: 0 4px 12px rgba(180, 83, 9, 0.2); }
+    header img.logo { width: 72px; height: 72px; object-fit: contain; background: white; border-radius: 50%; padding: 6px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+    header h1 { font-size: 24px; margin-bottom: 6px; letter-spacing: 0.5px; }
+    header p { font-size: 13px; opacity: 0.95; max-width: 500px; margin: 0 auto; line-height: 1.4; }
+    .container { max-width: 960px; margin: 0 auto; padding: 16px; }
+    h2.section-title { font-size: 18px; color: #92400e; margin: 16px 0 12px; border-left: 4px solid #d97706; padding-left: 10px; }
+    .catalog-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (min-width: 640px) { .catalog-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
+    .product-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border: 1px solid #fde68a; display: flex; flex-direction: column; cursor: pointer; transition: transform 0.15s ease; }
+    .product-card:active { transform: scale(0.98); }
+    .product-card img { width: 100%; height: 140px; object-fit: cover; background-color: #fef3c7; }
+    .card-body { padding: 10px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; }
+    .product-title { font-size: 14px; font-weight: 600; color: #1f2937; margin-bottom: 4px; line-height: 1.3; }
+    .product-price { font-size: 15px; font-weight: 700; color: #d97706; margin-bottom: 6px; }
+    .product-desc { font-size: 11px; color: #6b7280; margin-bottom: 10px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .btn-pilih { background-color: #fef3c7; color: #b45309; border: 1px solid #f59e0b; padding: 7px; border-radius: 8px; font-size: 12px; font-weight: 600; text-align: center; width: 100%; }
+    .checkout-box { background: white; border-radius: 14px; padding: 18px; margin-top: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); border: 1px solid #fde68a; }
+    .cart-list { margin-bottom: 14px; border-bottom: 1px dashed #fcd34d; padding-bottom: 12px; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; font-size: 13px; padding: 6px 0; border-bottom: 1px solid #f3f4f6; }
+    .btn-hapus { background: #fee2e2; color: #dc2626; border: none; padding: 3px 8px; border-radius: 6px; font-size: 11px; margin-left: 8px; cursor: pointer; }
+    .total-row { font-size: 16px; font-weight: 700; color: #92400e; margin-bottom: 16px; display: flex; justify-content: space-between; }
+    .form-group { margin-bottom: 12px; }
+    .form-group input, .form-group textarea { width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 16px; outline: none; }
+    .form-group input:focus, .form-group textarea:focus { border-color: #d97706; }
+    .btn-checkout { width: 100%; background: linear-gradient(135deg, #d97706, #b45309); color: white; border: none; padding: 14px; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 10px rgba(217, 119, 6, 0.3); }
+    .btn-checkout:disabled { background: #9ca3af; box-shadow: none; }
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 999; align-items: flex-end; justify-content: center; }
+    @media (min-width: 640px) { .modal-overlay { align-items: center; } }
+    .modal-content { background: white; width: 100%; max-width: 480px; border-top-left-radius: 20px; border-top-right-radius: 20px; padding: 20px; position: relative; animation: slideUp 0.2s ease-out; }
+    @media (min-width: 640px) { .modal-content { border-radius: 20px; } }
+    @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+    .close-modal { position: absolute; top: 14px; right: 16px; font-size: 24px; color: #6b7280; background: none; border: none; cursor: pointer; }
+    .modal-header { display: flex; gap: 12px; align-items: center; margin-bottom: 14px; }
+    .modal-header img { width: 76px; height: 76px; border-radius: 10px; object-fit: cover; background: #fef3c7; }
+    .modal-select { width: 100%; padding: 11px; border-radius: 10px; border: 1px solid #d97706; font-size: 16px; margin: 10px 0 14px; background: #fffbeb; color: #92400e; font-weight: 600; }
+    .qty-control { display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 14px; }
+    .qty-btn { width: 38px; height: 38px; border-radius: 8px; border: 1px solid #d97706; background: #fef3c7; color: #b45309; font-size: 20px; font-weight: bold; cursor: pointer; }
+    .qty-value { font-size: 18px; font-weight: 700; min-width: 30px; text-align: center; }
   </style>
 </head>
 <body>
@@ -355,17 +70,9 @@
         <span>Total Belanja</span>
         <span id="total-price">Rp0</span>
       </div>
-
-      <div class="form-group">
-        <input type="text" id="buyer-name" placeholder="Nama Lengkap Pembeli" required>
-      </div>
-      <div class="form-group">
-        <input type="tel" id="buyer-phone" placeholder="Nomor WhatsApp Aktif" required>
-      </div>
-      <div class="form-group">
-        <textarea id="buyer-address" rows="2" placeholder="Alamat Lengkap Pengiriman" required></textarea>
-      </div>
-
+      <div class="form-group"><input type="text" id="buyer-name" placeholder="Nama Lengkap Pembeli" required></div>
+      <div class="form-group"><input type="tel" id="buyer-phone" placeholder="Nomor WhatsApp Aktif" required></div>
+      <div class="form-group"><textarea id="buyer-address" rows="2" placeholder="Alamat Lengkap Pengiriman" required></textarea></div>
       <button class="btn-checkout" id="checkout-btn" onclick="prosesCheckout()">Checkout & Bayar Sekarang</button>
     </div>
   </div>
@@ -381,7 +88,6 @@
         </div>
       </div>
       <p id="modal-desc" style="font-size:12px; color:#6b7280; margin-bottom:10px;">Deskripsi produk.</p>
-
       <label style="font-size:12px; font-weight:700; color:#92400e;">PILIHAN PAKET BELANJA</label>
       <select id="modal-variant" class="modal-select" onchange="ubahVarian()">
         <option value="1">Beli Eceran / Satuan</option>
@@ -389,18 +95,164 @@
         <option value="10">Paket Grosir (10 Unit)</option>
         <option value="20">Paket Warung (20 Unit)</option>
       </select>
-
       <div class="qty-control" id="qty-box">
         <button class="qty-btn" onclick="ubahQty(-1)">−</button>
         <span class="qty-value" id="modal-qty">1</span>
         <button class="qty-btn" onclick="ubahQty(1)">+</button>
       </div>
-
-      <div id="modal-subtotal" style="text-align:center; font-weight:700; color:#92400e; margin-bottom:14px; font-size:15px;">
-        Total Pilihan Ini: Rp0
-      </div>
-
+      <div id="modal-subtotal" style="text-align:center; font-weight:700; color:#92400e; margin-bottom:14px; font-size:15px;">Total Pilihan Ini: Rp0</div>
       <button class="btn-checkout" onclick="tambahKeKeranjang()">Tambah ke Keranjang</button>
     </div>
   </div>
 
+    <script>
+    const daftarProduk = [
+      { id: 1, nama: "Beras Premium Pulen 5 kg", harga: 74000, satuan: "sak", gambar: "beras.png", deskripsi: "Beras putih bersih, pulen alami, tanpa pemutih dan pengawet." },
+      { id: 2, nama: "Minyak Goreng Sawit 2 Liter", harga: 35000, satuan: "pouch", gambar: "minyak.png", deskripsi: "Minyak goreng jernih dua kali penyaringan, hasil masakan lebih renyah." },
+      { id: 3, nama: "Gula Pasir Putih 1 kg", harga: 17500, satuan: "bungkus", gambar: "gula.png", deskripsi: "Gula tebu asli kristal putih bersih dan manis alami untuk minuman maupun kue." },
+      { id: 4, nama: "Telur Ayam Negeri Segar 1 kg", harga: 28000, satuan: "kg", gambar: "telur.png", deskripsi: "Telur ayam pilihan cangkang tebal, kuning telur segar langsung dari peternak." },
+      { id: 5, nama: "Tepung Terigu Serbaguna 1 kg", harga: 13000, satuan: "bungkus", gambar: "terigu.png", deskripsi: "Cocok untuk gorengan renyah, aneka kue basah, dan adonan roti." },
+      { id: 6, nama: "Mi Instan Goreng (1 Dus Isi 40)", harga: 118000, satuan: "dus", gambar: "mie.png", deskripsi: "Stok praktis satu dus isi 40 bungkus dengan bumbu lengkap favorit keluarga." },
+      { id: 7, nama: "Kecap Manis Kedelai Hitam 520 ml", harga: 22000, satuan: "pouch", gambar: "kecap.png", deskripsi: "Kental, hitam pekat, dan gurih manis meresap untuk berbagai masakan." },
+      { id: 8, nama: "Sarden Kaleng Saus Tomat 425 gr", harga: 24000, satuan: "kaleng", gambar: "sarden.png", deskripsi: "Ikan sarden pilihan dalam saus tomat kental kaya nutrisi siap saji." },
+      { id: 9, nama: "Kopi Bubuk Hitam 380 gr", harga: 29000, satuan: "bungkus", gambar: "kopi.png", deskripsi: "Aroma kopi robusta khas yang harum dan mantap untuk menemani pagi hari." },
+      { id: 10, nama: "Garam Dapur Beryodium 500 gr", harga: 5000, satuan: "bungkus", gambar: "garam.png", deskripsi: "Garam halus putih bersih mengandung yodium untuk menyedapkan masakan." }
+    ];
+
+    let keranjang = [];
+    let produkAktif = null;
+    let qtyModal = 1;
+
+    function formatRupiah(angka) { return "Rp" + angka.toLocaleString("id-ID"); }
+
+    function renderKatalog() {
+      const container = document.getElementById("catalog");
+      container.innerHTML = daftarProduk.map(p => `
+        <div class="product-card" onclick="bukaModal(${p.id})">
+          <img src="${p.gambar}" alt="${p.nama}" onerror="this.src='https://placehold.co{encodeURIComponent(p.nama)}'">
+          <div class="card-body">
+            <div>
+              <div class="product-title">${p.nama}</div>
+              <div class="product-price">${formatRupiah(p.harga)} / ${p.satuan}</div>
+              <div class="product-desc">${p.deskripsi}</div>
+            </div>
+            <div class="btn-pilih">+ Pilih Paket</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function bukaModal(id) {
+      produkAktif = daftarProduk.find(p => p.id === id);
+      qtyModal = 1;
+      document.getElementById("modal-variant").value = "1";
+      document.getElementById("modal-qty").innerText = "1";
+      document.getElementById("qty-box").style.display = "flex";
+      const imgEl = document.getElementById("modal-img");
+      imgEl.src = produkAktif.gambar;
+      imgEl.onerror = function() { this.src = `https://placehold.co{encodeURIComponent(produkAktif.nama)}`; };
+      document.getElementById("modal-title").innerText = produkAktif.nama;
+      document.getElementById("modal-price").innerText = `${formatRupiah(produkAktif.harga)} / ${produkAktif.satuan}`;
+      document.getElementById("modal-desc").innerText = produkAktif.deskripsi;
+      hitungSubtotalModal();
+      document.getElementById("product-modal").style.display = "flex";
+    }
+
+    function tutupModal(e) { if (e.target.id === "product-modal") tutupModalLangsung(); }
+    function tutupModalLangsung() { document.getElementById("product-modal").style.display = "none"; qtyModal = 1; }
+
+    function ubahVarian() {
+      const paket = parseInt(document.getElementById("modal-variant").value);
+      if (paket > 1) {
+        qtyModal = paket;
+        document.getElementById("qty-box").style.display = "none";
+      } else {
+        qtyModal = 1;
+        document.getElementById("modal-qty").innerText = "1";
+        document.getElementById("qty-box").style.display = "flex";
+      }
+      hitungSubtotalModal();
+    }
+
+    function ubahQty(delta) {
+      qtyModal += delta;
+      if (qtyModal < 1) qtyModal = 1;
+      document.getElementById("modal-qty").innerText = qtyModal;
+      hitungSubtotalModal();
+    }
+
+    function hitungSubtotalModal() {
+      if (!produkAktif) return;
+      document.getElementById("modal-subtotal").innerText = `Total Pilihan Ini: ${formatRupiah(produkAktif.harga * qtyModal)}`;
+    }
+
+    function tambahKeKeranjang() {
+      if (!produkAktif) return;
+      const idx = keranjang.findIndex(item => item.id === produkAktif.id);
+      if (idx > -1) { keranjang[idx].qty += qtyModal; }
+      else { keranjang.push({ id: produkAktif.id, nama: produkAktif.nama, harga: produkAktif.harga, satuan: produkAktif.satuan, qty: qtyModal }); }
+      renderKeranjang();
+      tutupModalLangsung();
+    }
+
+    function hapusItem(index) { keranjang.splice(index, 1); renderKeranjang(); }
+
+    function renderKeranjang() {
+      const cartEl = document.getElementById("cart-items");
+      const totalEl = document.getElementById("total-price");
+      if (keranjang.length === 0) {
+        cartEl.innerHTML = `<p style="color:#6b7280; font-size:13px;">Keranjang masih kosong. Silakan pilih produk sembako di atas.</p>`;
+        totalEl.innerText = "Rp0";
+        return;
+      }
+      let total = 0;
+      cartEl.innerHTML = keranjang.map((item, idx) => {
+        const sub = item.harga * item.qty;
+        total += sub;
+        return `<div class="cart-item"><div><strong>${item.nama}</strong><br><span style="color:#6b7280;">${item.qty} ${item.satuan} x ${formatRupiah(item.harga)}</span></div><div><strong>${formatRupiah(sub)}</strong><button class="btn-hapus" onclick="hapusItem(${idx})">Hapus</button></div></div>`;
+      }).join("");
+      totalEl.innerText = formatRupiah(total);
+    }
+
+    async function prosesCheckout() {
+      if (keranjang.length === 0) { alert("Keranjang belanja masih kosong!"); return; }
+      const nama = document.getElementById("buyer-name").value.trim();
+      const phone = document.getElementById("buyer-phone").value.trim();
+      const alamat = document.getElementById("buyer-address").value.trim();
+      if (!nama || !phone || !alamat) { alert("Mohon lengkapi Nama, Nomor WhatsApp, dan Alamat Pengiriman."); return; }
+
+      const btn = document.getElementById("checkout-btn");
+      btn.disabled = true;
+      btn.innerText = "Memproses Pembayaran...";
+
+      let totalBayar = 0;
+      const itemDetails = keranjang.map(item => {
+        const sub = item.harga * item.qty;
+        totalBayar += sub;
+        return { name: item.nama, price: sub, quantity: item.qty };
+      });
+
+      try {
+        const response = await fetch("/api/bayar", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ amount: totalBayar, orderId: "SMB-" + Date.now(), customerName: nama, phoneNumber: phone, items: itemDetails })
+        });
+        const data = await response.json();
+        if (response.ok && data.reference) {
+          checkout.process(data.reference, {
+            defaultLanguage: "id",
+            successEvent: function() { alert("Pembayaran berhasil! Pesanan Sembako Kita sedang diproses."); keranjang = []; renderKeranjang(); },
+            pendingEvent: function() { alert("Menunggu pembayaran Anda selesai."); },
+            errorEvent: function() { alert("Terjadi kesalahan saat pembayaran."); },
+            closeEvent: function() { console.log("Jendela pembayaran ditutup"); }
+          });
+        } else { alert("Gagal memulai pembayaran: " + (data.message || "Cek pengaturan Vercel")); }
+      } catch (err) { alert("Koneksi gagal: " + err.message); }
+      finally { btn.disabled = false; btn.innerText = "Checkout & Bayar Sekarang"; }
+    }
+
+    renderKatalog();
+  </script>
+</body>
+</html>
