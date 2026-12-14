@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Sembako Kita - Toko Kebutuhan Pokok Harian</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <script src="https://duitku.com"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      touch-action: manipulation;
+    }
+
+    body {
+      background-color: #fffaf0;
+      color: #333;
+      padding-bottom: 40px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #d97706, #b45309);
+      color: white;
+      text-align: center;
+      padding: 28px 16px;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+      box-shadow: 0 4px 12px rgba(180, 83, 9, 0.2);
+    }
+
+    header img.logo {
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+      background: white;
+      border-radius: 50%;
+      padding: 6px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    header h1 {
+      font-size: 24px;
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    header p {
+      font-size: 13px;
+      opacity: 0.95;
+      max-width: 500px;
+      margin: 0 auto;
+      line-height: 1.4;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    h2.section-title {
+      font-size: 18px;
+      color: #92400e;
+      margin: 16px 0 12px;
+      border-left: 4px solid #d97706;
+      padding-left: 10px;
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .catalog-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      border: 1px solid #fde68a;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .product-card:active {
+      transform: scale(0.98);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      background-color: #fef3c7;
+    }
+
+    .card-body {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      justify-content: space-between;
+    }
+
+    .product-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1f2937;
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+
+    .product-price {
+      font-size: 15px;
+      font-weight: 700;
+      color: #d97706;
+      margin-bottom: 6px;
+    }
+
+    .product-desc {
+      font-size: 11px;
+      color: #6b7280;
+      margin-bottom: 10px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .btn-pilih {
+      background-color: #fef3c7;
+      color: #b45309;
+      border: 1px solid #f59e0b;
+      padding: 7px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      width: 100%;
+    }
+
+    .checkout-box {
+      background: white;
+      border-radius: 14px;
+      padding: 18px;
+      margin-top: 24px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      border: 1px solid #fde68a;
+    }
+
+    .cart-list {
+      margin-bottom: 14px;
+      border-bottom: 1px dashed #fcd34d;
+      padding-bottom: 12px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      padding: 6px 0;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    .btn-hapus {
+      background: #fee2e2;
+      color: #dc2626;
+      border: none;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      margin-left: 8px;
+      cursor: pointer;
+    }
+
+    .total-row {
+      font-size: 16px;
+      font-weight: 700;
+      color: #92400e;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .form-group input:focus, .form-group textarea:focus {
+      border-color: #d97706;
+    }
+
+    .btn-checkout {
+      width: 100%;
+      background: linear-gradient(135deg, #d97706, #b45309);
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(217, 119, 6, 0.3);
+    }
+
+    .btn-checkout:disabled {
+      background: #9ca3af;
+      box-shadow: none;
+    }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: 999;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    @media (min-width: 640px) {
+      .modal-overlay {
+        align-items: center;
+      }
+    }
+
+    .modal-content {
+      background: white;
+      width: 100%;
+      max-width: 480px;
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+      padding: 20px;
+      position: relative;
+      animation: slideUp 0.2s ease-out;
+    }
+
+    @media (min-width: 640px) {
+      .modal-content {
+        border-radius: 20px;
+      }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      font-size: 24px;
+      color: #6b7280;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .modal-header {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-header img {
+      width: 76px;
+      height: 76px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: #fef3c7;
+    }
+
+    .modal-select {
+      width: 100%;
+      padding: 11px;
+      border-radius: 10px;
+      border: 1px solid #d97706;
+      font-size: 16px;
+      margin: 10px 0 14px;
+      background: #fffbeb;
+      color: #92400e;
+      font-weight: 600;
+    }
+
+    .qty-control {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .qty-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid #d97706;
+      background: #fef3c7;
+      color: #b45309;
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .qty-value {
+      font-size: 18px;
+      font-weight: 700;
+      min-width: 30px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="logo.png" alt="Logo Sembako Kita" class="logo" onerror="this.style.display='none'">
+    <h1>Sembako Kita</h1>
+    <p>Belanja Berbagai Macam Kebutuhan Pokok Berkualitas Tinggi. Harga Hemat, Stok Lengkap, dan Siap Antar Ke Rumahmu</p>
+  </header>
+
+  <div class="container">
+    <h2 class="section-title">Katalog Sembako Harian</h2>
+    <div class="catalog-grid" id="catalog"></div>
+
+    <div class="checkout-box">
+      <h2 class="section-title" style="margin-top:0;">Checkout & Pembayaran Langsung</h2>
+      <div class="cart-list" id="cart-items">
+        <p style="color:#6b7280; font-size:13px;">Keranjang masih kosong. Silakan pilih produk sembako di atas.</p>
+      </div>
+      <div class="total-row">
+        <span>Total Belanja</span>
+        <span id="total-price">Rp0</span>
+      </div>
+
+      <div class="form-group">
+        <input type="text" id="buyer-name" placeholder="Nama Lengkap Pembeli" required>
+      </div>
+      <div class="form-group">
+        <input type="tel" id="buyer-phone" placeholder="Nomor WhatsApp Aktif" required>
+      </div>
+      <div class="form-group">
+        <textarea id="buyer-address" rows="2" placeholder="Alamat Lengkap Pengiriman" required></textarea>
+      </div>
+
+      <button class="btn-checkout" id="checkout-btn" onclick="prosesCheckout()">Checkout & Bayar Sekarang</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="product-modal" onclick="tutupModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <button class="close-modal" onclick="tutupModalLangsung()">×</button>
+      <div class="modal-header">
+        <img id="modal-img" src="" alt="Foto Produk">
+        <div>
+          <h3 id="modal-title" style="font-size:16px; margin-bottom:4px;">Nama Produk</h3>
+          <div id="modal-price" style="color:#d97706; font-weight:700; font-size:15px;">Rp0</div>
+        </div>
+      </div>
+      <p id="modal-desc" style="font-size:12px; color:#6b7280; margin-bottom:10px;">Deskripsi produk.</p>
+
+      <label style="font-size:12px; font-weight:700; color:#92400e;">PILIHAN PAKET BELANJA</label>
+      <select id="modal-variant" class="modal-select" onchange="ubahVarian()">
+        <option value="1">Beli Eceran / Satuan</option>
+        <option value="5">Paket Hemat (5 Unit)</option>
+        <option value="10">Paket Grosir (10 Unit)</option>
+        <option value="20">Paket Warung (20 Unit)</option>
+      </select>
+
+      <div class="qty-control" id="qty-box">
+        <button class="qty-btn" onclick="ubahQty(-1)">−</button>
+        <span class="qty-value" id="modal-qty">1</span>
+        <button class="qty-btn" onclick="ubahQty(1)">+</button>
+      </div>
+
+      <div id="modal-subtotal" style="text-align:center; font-weight:700; color:#92400e; margin-bottom:14px; font-size:15px;">
+        Total Pilihan Ini: Rp0
+      </div>
+
+      <button class="btn-checkout" onclick="tambahKeKeranjang()">Tambah ke Keranjang</button>
+    </div>
+  </div>
+
