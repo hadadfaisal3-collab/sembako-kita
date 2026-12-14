@@ -1,4 +1,4 @@
-const crypto = require('crypto');
+import crypto from 'crypto';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -8,9 +8,13 @@ export default async function handler(req, res) {
   try {
     const { amount, orderId, customerName, email, phoneNumber, items } = req.body;
 
-    const merchantCode = process.env.DUITKU_MERCHANT_CODE;
-    const apiKey = process.env.DUITKU_API_KEY;
+    const merchantCode = (process.env.DUITKU_MERCHANT_CODE || '').trim();
+    const apiKey = (process.env.DUITKU_API_KEY || '').trim();
     const timestamp = Math.round(Date.now());
+
+    if (!merchantCode || !apiKey) {
+      return res.status(500).json({ message: 'Merchant Code atau API Key belum terbaca di Vercel' });
+    }
 
     const signature = crypto
       .createHash('sha256')
@@ -30,7 +34,9 @@ export default async function handler(req, res) {
       expiryPeriod: 60
     };
 
-    const response = await fetch('https://duitku.com', {
+    const urlDuitku = 'https://' + 'https://duitku.com';
+
+    const response = await fetch(urlDuitku, {
       method: 'POST',
       headers: {
         'Accept': 'application/json',
@@ -47,9 +53,9 @@ export default async function handler(req, res) {
     if (response.ok && data.reference) {
       return res.status(200).json({ reference: data.reference });
     } else {
-      return res.status(400).json({ message: data.Message || 'Gagal membuat transaksi Duitku', detail: data });
+      return res.status(400).json({ message: data.Message || JSON.stringify(data) });
     }
   } catch (error) {
-    return res.status(500).json({ message: 'Terjadi kesalahan pada server', error: error.message });
+    return res.status(500).json({ message: 'Error server: ' + error.message });
   }
 }
